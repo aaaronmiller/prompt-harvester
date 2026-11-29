@@ -74,7 +74,7 @@ curl -fsSL https://bun.sh/install | bash
 bun install
 
 # Set environment variables
-export DATABASE_URL="postgresql://user:pass@localhost/prompt_harvester"
+export DATABASE_URL="postgresql://example_user:EXAMPLE_FAKE_DB_PASSWORD@localhost/prompt_harvester"
 export QDRANT_URL="http://localhost:6333"
 export EMBEDDING_MODE="local" # or "cloud"
 export OPENAI_API_KEY="sk-..." # if using cloud mode
@@ -186,7 +186,7 @@ Required variables for production:
 
 ```bash
 # Database
-DATABASE_URL=postgresql://user:pass@host:5432/prompt_harvester
+DATABASE_URL=postgresql://example_user:EXAMPLE_FAKE_DB_PASSWORD@host:5432/prompt_harvester
 
 # Qdrant
 QDRANT_URL=http://qdrant-host:6333
