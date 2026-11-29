@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: prompt_harvester
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-EXAMPLE_FAKE_DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
@@ -33,7 +33,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/prompt_harvester
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-EXAMPLE_FAKE_DB_PASSWORD}@postgres:5432/prompt_harvester
       QDRANT_URL: http://qdrant:6333
       EMBEDDING_MODE: ${EMBEDDING_MODE:-local}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
